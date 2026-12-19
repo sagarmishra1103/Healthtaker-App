@@ -1,1 +1,6 @@
 healthapp2
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc

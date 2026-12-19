@@ -1,3 +1,4 @@
+import os
 import io
 
 from flask import Flask, render_template, redirect, session, request, jsonify
@@ -6,7 +7,7 @@ from PIL import Image
 
 
 # Configure Google Generative AI API
-genai.configure(api_key="AIzaSyDkOwxM93DgUM0Rfdzwv9G_9VquWDJlUaw")
+genai.configure(api_key=os.environ["GEMINI_API_KEY"])
 model = genai.GenerativeModel(model_name="gemini-1.5-flash")
 
 
