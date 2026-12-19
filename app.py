@@ -1,4 +1,4 @@
-import secrets
+import os
 from flask import Flask, render_template, redirect, session, request, jsonify
 import google.generativeai as genai
 from db import mongo
@@ -21,13 +21,12 @@ from contact import send_message
 
 # Initialize Flask app
 app = Flask(__name__)
-app.secret_key = secrets.token_hex(16)
+app.secret_key = os.environ["FLASK_SECRET_KEY"]
 app.register_blueprint(medicine_bp)
 app.register_blueprint(ai_suggestion_bp)
 
 
-import secrets
-app.secret_key = secrets.token_hex(16)
+
 # Routes
 
 

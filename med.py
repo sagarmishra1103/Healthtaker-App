@@ -1,8 +1,9 @@
+import os
 from flask import Blueprint, render_template, request, url_for
 import google.generativeai as genai
 
 # Configure Gemini AI
-genai.configure(api_key="AIzaSyB1AQBRcXw9b3dPAJcvpNZu3GEBolGbiZQ")
+genai.configure(api_key=os.environ["GEMINI_API_KEY"])
 model = genai.GenerativeModel("gemini-1.5-flash")
 
 # Create a Flask Blueprint for medicine-related routes
